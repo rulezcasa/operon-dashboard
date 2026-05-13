@@ -11,7 +11,6 @@ export const conversations: Conversation[] = [
     status: "online",
     tag: "bot",
     subtitle: "browsing services",
-    avatarColor: "bg-emerald-700/70",
   },
   {
     id: "rv-rahul",
@@ -23,7 +22,6 @@ export const conversations: Conversation[] = [
     status: "away",
     tag: "flagged",
     subtitle: "needs attention",
-    avatarColor: "bg-amber-700/70",
   },
   {
     id: "sm-sneha",
@@ -35,7 +33,6 @@ export const conversations: Conversation[] = [
     status: "idle",
     tag: "bot",
     subtitle: "pre-sales question",
-    avatarColor: "bg-teal-700/70",
   },
   {
     id: "ak-arjun",
@@ -47,7 +44,6 @@ export const conversations: Conversation[] = [
     status: "idle",
     tag: "human",
     subtitle: "appointment confirmed",
-    avatarColor: "bg-violet-700/70",
   },
   {
     id: "dt-deepa",
@@ -59,7 +55,6 @@ export const conversations: Conversation[] = [
     status: "idle",
     tag: "bot",
     subtitle: "pricing query",
-    avatarColor: "bg-sky-700/70",
   },
 ];
 

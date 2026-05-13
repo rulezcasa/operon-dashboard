@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from backend.api import routes
+from backend.api import chat_routes, routes
 
 
 '''
@@ -20,3 +20,4 @@ app.add_middleware(
 app.include_router(
     routes.router,
 )
+app.include_router(chat_routes.router)

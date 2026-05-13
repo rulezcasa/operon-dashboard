@@ -24,10 +24,7 @@ export function ConversationListItem({
           : "border-transparent hover:bg-wa-panel-hover"
       }`}
     >
-      <Avatar
-        initials={conversation.initials}
-        color={conversation.avatarColor}
-      />
+      <Avatar />
       <div className="min-w-0 flex-1">
         <div className="flex items-center justify-between gap-2">
           <span className="truncate text-sm font-medium text-wa-text">
@@ -38,7 +35,7 @@ export function ConversationListItem({
           </span>
         </div>
         <p className="mt-0.5 truncate text-[13px] text-wa-text-secondary">
-          {conversation.lastMessage}
+          {conversation.subtitle}
         </p>
       </div>
     </button>

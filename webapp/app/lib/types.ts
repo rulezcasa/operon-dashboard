@@ -12,17 +12,22 @@ export interface Conversation {
   status: ConversationStatus;
   tag: ConversationTag;
   subtitle: string;
-  avatarColor: string;
 }
 
 export type MessageAuthor = "customer" | "bot" | "admin";
+
+export type MessageDirection = "inbound" | "outbound";
 
 export interface Message {
   id: string;
   author: MessageAuthor;
   text: string;
   time: string;
+  /** ISO instant from server or client; used for date pills and footer time fallback */
+  sentAt?: string;
   authorLabel?: string;
+  /** When set (e.g. from DB), drives bubble side regardless of author role */
+  direction?: MessageDirection;
 }
 
 export interface ConversationStats {

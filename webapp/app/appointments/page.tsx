@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 import { AppointmentsView } from "../components/appointments/AppointmentsView";
+import { dashboardApiUrl } from "../lib/env";
 import type { Appointment } from "../lib/types";
 
 type AppointmentStatusOption = "booked" | "cancelled" | "no show";
@@ -27,9 +28,7 @@ export default function AppointmentsRoute() {
 
     async function loadAppointments() {
       try {
-        const apiBaseUrl =
-          process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
-        const response = await fetch(`${apiBaseUrl}/appointments`);
+        const response = await fetch(dashboardApiUrl("/appointments"));
         if (!response.ok) {
           throw new Error(`Failed to fetch appointments: ${response.status}`);
         }
@@ -65,8 +64,6 @@ export default function AppointmentsRoute() {
     status: AppointmentStatusOption,
   ) {
     setUpdateStatus(null);
-    const apiBaseUrl =
-      process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
     const previous = appointments;
     setPendingStatusId(appointmentId);
     setAppointments((current) =>
@@ -76,7 +73,7 @@ export default function AppointmentsRoute() {
     );
 
     try {
-      const response = await fetch(`${apiBaseUrl}/appointments/${appointmentId}/status`, {
+      const response = await fetch(dashboardApiUrl(`/appointments/${appointmentId}/status`), {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
@@ -96,8 +93,6 @@ export default function AppointmentsRoute() {
   }
 
   async function handleDeleteAppointment(appointmentId: string) {
-    const apiBaseUrl =
-      process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
     setUpdateStatus(null);
     const previous = appointments;
     setDeletingId(appointmentId);
@@ -106,7 +101,7 @@ export default function AppointmentsRoute() {
     );
 
     try {
-      const response = await fetch(`${apiBaseUrl}/appointments/${appointmentId}`, {
+      const response = await fetch(dashboardApiUrl(`/appointments/${appointmentId}`), {
         method: "DELETE",
       });
       if (!response.ok) {

@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Operon — Conversations",
+  title: "Operon — Dashboard",
   description:
     "Operon dashboard for monitoring live customer conversations handled by your bot and human agents.",
 };

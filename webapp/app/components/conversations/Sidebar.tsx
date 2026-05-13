@@ -26,7 +26,7 @@ export function Sidebar({
     return conversations.filter((conversation) => {
       return (
         conversation.name.toLowerCase().includes(term) ||
-        conversation.lastMessage.toLowerCase().includes(term) ||
+        conversation.subtitle.toLowerCase().includes(term) ||
         conversation.phone.toLowerCase().includes(term)
       );
     });

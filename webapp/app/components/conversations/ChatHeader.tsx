@@ -8,29 +8,38 @@ import { Avatar } from "../common/Avatar";
 interface ChatHeaderProps {
   conversation: Conversation;
   onCall?: () => void;
+  /** When true, the human has taken over; the control hands the bot back. */
+  botDisabled?: boolean;
+  takeoverPending?: boolean;
+  takeoverError?: string | null;
   onTakeOver?: () => void;
 }
 
 export function ChatHeader({
   conversation,
   onCall,
+  botDisabled = false,
+  takeoverPending = false,
+  takeoverError = null,
   onTakeOver,
 }: ChatHeaderProps) {
   return (
     <header className="flex items-center justify-between gap-3 border-b border-wa-divider bg-wa-panel-header px-4 py-3 sm:px-6">
       <div className="flex min-w-0 items-center gap-3">
-        <Avatar
-          initials={conversation.initials}
-          color={conversation.avatarColor}
-          size="md"
-        />
-        <div className="min-w-0">
+        <Avatar size="md" />
+        <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
           <p className="truncate text-sm font-semibold text-wa-text sm:text-base">
             {conversation.phone}
           </p>
-          <p className="truncate text-xs text-wa-text-secondary">
-            <span className="text-wa-text-secondary">{conversation.subtitle}</span>
-          </p>
+          <span
+            className={`inline-flex shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-medium leading-tight sm:text-xs ${
+              botDisabled
+                ? "border-amber-200/70 bg-amber-50/90 text-amber-950/85"
+                : "border-wa-accent/30 bg-wa-accent/10 text-wa-accent"
+            } ${takeoverPending ? "opacity-60" : ""}`}
+          >
+            {botDisabled ? "Bot is inactive" : "Bot is active"}
+          </span>
         </div>
       </div>
 
@@ -46,10 +55,15 @@ export function ChatHeader({
         <button
           type="button"
           onClick={onTakeOver}
-          className="inline-flex items-center gap-2 rounded-md border border-wa-divider bg-wa-panel px-3 py-1.5 text-xs font-medium text-wa-text transition-colors hover:bg-wa-active sm:text-sm"
+          disabled={takeoverPending || !onTakeOver}
+          title={takeoverError ?? undefined}
+          aria-busy={takeoverPending}
+          className="inline-flex items-center gap-2 rounded-md border border-wa-divider bg-wa-panel px-3 py-1.5 text-xs font-medium text-wa-text transition-colors hover:bg-wa-active disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
         >
-          <UserRoundCog className="h-4 w-4" />
-          <span className="hidden sm:inline">Take over</span>
+          <UserRoundCog className="h-4 w-4 shrink-0" />
+          <span className="hidden sm:inline">
+            {botDisabled ? "Handover" : "Take over"}
+          </span>
         </button>
         <button
           type="button"

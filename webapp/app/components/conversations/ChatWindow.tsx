@@ -12,6 +12,11 @@ interface ChatWindowProps {
   messages: Message[];
   onBack?: () => void;
   onSend?: (text: string) => void;
+  sendPending?: boolean;
+  sendError?: string | null;
+  botDisabled?: boolean;
+  takeoverPending?: boolean;
+  takeoverError?: string | null;
   onTakeOver?: () => void;
 }
 
@@ -20,6 +25,11 @@ export function ChatWindow({
   messages,
   onBack,
   onSend,
+  sendPending,
+  sendError,
+  botDisabled,
+  takeoverPending,
+  takeoverError,
   onTakeOver,
 }: ChatWindowProps) {
   if (!conversation) {
@@ -50,9 +60,20 @@ export function ChatWindow({
           Back to conversations
         </button>
       ) : null}
-      <ChatHeader conversation={conversation} onTakeOver={onTakeOver} />
-      <MessageList messages={messages} />
-      <ChatInput onSend={onSend} />
+      <ChatHeader
+        conversation={conversation}
+        botDisabled={botDisabled}
+        takeoverPending={takeoverPending}
+        takeoverError={takeoverError}
+        onTakeOver={onTakeOver}
+      />
+      <MessageList messages={messages} scrollKey={conversation.id} />
+      {sendError ? (
+        <p className="border-t border-wa-divider bg-red-950/30 px-4 py-2 text-center text-xs text-red-200">
+          {sendError}
+        </p>
+      ) : null}
+      <ChatInput onSend={onSend} disabled={sendPending} />
     </section>
   );
 }

@@ -1,17 +1,18 @@
 import type { ConversationStatus } from "../../lib/types";
 
+/** Shared customer placeholder for all chats (`public/pfp.jpeg`). */
+const PROFILE_PIC_SRC = "/pfp.jpeg";
+
 interface AvatarProps {
-  initials: string;
-  color?: string;
   status?: ConversationStatus;
   size?: "sm" | "md" | "lg";
   className?: string;
 }
 
 const sizeClasses: Record<NonNullable<AvatarProps["size"]>, string> = {
-  sm: "h-9 w-9 text-xs",
-  md: "h-11 w-11 text-sm",
-  lg: "h-12 w-12 text-base",
+  sm: "h-9 w-9",
+  md: "h-11 w-11",
+  lg: "h-12 w-12",
 };
 
 const statusColor: Record<ConversationStatus, string> = {
@@ -22,16 +23,16 @@ const statusColor: Record<ConversationStatus, string> = {
 };
 
 export function Avatar({
-  initials: _initials,
-  color = "bg-wa-active",
   status,
   size = "md",
   className = "",
 }: AvatarProps) {
   return (
     <div className={`relative shrink-0 ${className}`}>
-      <div
-        className={`flex items-center justify-center rounded-full font-semibold text-white shadow-sm ring-1 ring-black/5 ${color} ${sizeClasses[size]}`}
+      <img
+        src={PROFILE_PIC_SRC}
+        alt=""
+        className={`rounded-full object-cover shadow-sm ring-1 ring-black/5 ${sizeClasses[size]}`}
       />
       {status ? (
         <span
